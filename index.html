@@ -11,12 +11,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Elena Moseyko">
   <meta property="og:title" content="Applied AI Lab | Elena Moseyko">
-  <meta property="og:description" content="Try the Prior Authorization Decision Simulator, LeadThread AI and Clinical Knowledge Assistant. Explore the results and the code behind them.">
+  <meta property="og:description" content="Explore glucose forecasts, prior authorization decisions, sales follow-up and clinical research. Try the demos and inspect the code.">
   <meta property="og:url" content="https://elenamoseyko.github.io/">
   <meta property="og:image" content="https://elenamoseyko.github.io/images/leadthread.jpg">
   <meta property="og:image:alt" content="LeadThread AI showing a sales call, outstanding commitments and supporting evidence.">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script defer src="prior-authorization.js"></script>
+  <script defer src="glucose-preview.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -86,6 +87,49 @@
               <div class="links">
                 <a href="https://github.com/elenamoseyko/Auto-Approval-Prior-Authorization-ML/blob/main/healthy_pets_prior_auth_model.ipynb">View notebook</a>
                 <a href="https://github.com/elenamoseyko/Auto-Approval-Prior-Authorization-ML/blob/main/MODEL_GOVERNANCE.md">Model governance</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article id="glucose" aria-labelledby="gi-title">
+        <div class="gi-preview">
+          <div class="gi-sheet">
+            <div class="gi-header">
+              <label for="gi-carbs">Lunch carbohydrates</label>
+              <output for="gi-carbs" id="gi-value">75 g</output>
+            </div>
+            <input type="range" id="gi-carbs" min="30" max="90" step="15" value="75" disabled aria-describedby="gi-result">
+            <div class="gi-scale"><span>30 g</span><span>90 g</span></div>
+            <div class="gi-key"><span>Simulated glucose</span><span>30 min forecast</span></div>
+            <svg class="gi-chart" viewBox="0 0 432 92" preserveAspectRatio="none" role="img" aria-label="Glucose and 30-minute forecasts for a virtual adult from 12:30 to 3:30 PM">
+              <path d="M0 16H432 M0 46H432 M0 76H432" stroke="#e5eaf3" stroke-width="1"/>
+              <polyline id="gi-trace" points="0,71.0 12,70.3 24,68.4 36,65.0 48,60.3 60,54.5 72,48.2 84,41.4 96,34.9 108,28.8 120,23.5 132,18.6 144,19.6 156,19.9 168,20.3 180,20.9 192,22.4 204,25.4 216,29.9 228,35.6 240,41.6 252,47.2 264,51.8 276,54.7 288,55.5 300,55.0 312,54.0 324,53.3 336,52.9 348,53.4 360,54.5 372,55.8 384,57.1 396,57.8 408,58.1 420,58.5 432,59.0" stroke="#3868cb" stroke-width="2.6"/>
+              <polyline id="gi-forecast" points="0,73.3 12,71.2 24,71.3 36,71.5 48,74.9 60,77.4 72,63.7 84,52.7 96,41.0 108,30.0 120,25.5 132,24.3 144,26.7 156,26.4 168,26.5 180,23.8 192,20.5 204,18.5 216,27.8 228,28.2 240,28.1 252,28.1 264,30.9 276,34.9 288,38.6 300,47.6 312,53.4 324,60.4 336,61.3 348,59.7 360,60.6 372,63.9 384,64.0 396,63.2 408,62.8 420,62.6 432,63.1" stroke="#985375" stroke-width="2.1" stroke-dasharray="6 4"/>
+            </svg>
+            <div class="gi-scale"><span>12:30 PM</span><span>3:30 PM</span></div>
+            <p id="gi-result" aria-live="polite">The simulated peak is <strong>197.4 mg/dL</strong> at 1:25 PM.</p>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="kicker">Digital health</p>
+          <h2 id="gi-title">Glucose Intelligence</h2>
+          <p class="description">Does logging meals improve glucose forecasts? Change lunch for a virtual adult, then compare 30- and 60-minute predictions with a simple baseline.</p>
+          <div class="actions">
+            <a class="cta" id="gi-launch" href="https://elenamoseyko.github.io/glucose-intelligence/" target="_blank" rel="noopener" aria-label="Try live demo of Glucose Intelligence (opens in a new tab)">Try live demo</a>
+            <a class="source" href="https://github.com/elenamoseyko/glucose-intelligence" aria-label="View code for Glucose Intelligence on GitHub">
+              <svg aria-hidden="true"><use href="#github"/></svg>View code
+            </a>
+          </div>
+          <details>
+            <summary>How it works<span class="plus" aria-hidden="true"></span></summary>
+            <div class="notes">
+              <p>SimGlucose generated five-minute readings for six virtual adults. Two random forests learned from 14 days per profile. The next three days tested each model against a version without meal logs and a baseline that repeats the last reading.</p>
+              <p>Meal logs reduced mean absolute error by 13.7% at 30 minutes and 14.1% at 60 minutes in these simulations. The demo uses synthetic data for education only.</p>
+              <div class="links">
+                <a href="https://github.com/elenamoseyko/glucose-intelligence#evaluation">View evaluation</a>
+                <a href="https://github.com/elenamoseyko/glucose-intelligence#data-and-assumptions">Explore the data</a>
               </div>
             </div>
           </details>

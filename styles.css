@@ -373,3 +373,63 @@ footer .mark span { color: var(--plum); }
   .pa-metrics strong { font-size: 1.45rem; }
   #pa-sample { font-size: .84rem; }
 }
+
+/* The three-hour replay uses a fixed scale for all five lunch scenarios. */
+#glucose {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+#glucose .description { min-height: 0; }
+.gi-preview {
+  align-self: stretch;
+  display: grid;
+  align-items: center;
+  background: #e7edf8;
+  padding: var(--inset);
+  border-right: 1px solid var(--line);
+}
+.gi-sheet {
+  padding: clamp(1.1rem, 2vw, 1.75rem);
+  background: white;
+  border-radius: 5px;
+  box-shadow: 0 3px 22px rgba(62,43,55,.11), 0 0 0 1px rgba(62,43,55,.09);
+  font-variant-numeric: tabular-nums;
+}
+.gi-header, .gi-scale, .gi-key { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.gi-header label { font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: 600; letter-spacing: -.035em; }
+#gi-value { color: #315ba9; font: 400 clamp(1.6rem, 2.7vw, 2.35rem)/1 Georgia, serif; letter-spacing: -.05em; }
+#gi-carbs {
+  --fill: 75%;
+  appearance: none;
+  width: 100%;
+  height: 34px;
+  display: block;
+  margin: .45rem 0 0;
+  background: linear-gradient(to right, #3868cb var(--fill), #dce5f5 var(--fill)) left center / 100% 6px no-repeat;
+  cursor: pointer;
+}
+#gi-carbs:focus-visible { outline: 3px solid var(--plum); outline-offset: 4px; }
+#gi-carbs::-webkit-slider-thumb { appearance: none; background: white; border: 5px solid #3868cb; width: 22px; height: 22px; border-radius: 50%; }
+#gi-carbs::-moz-range-thumb { background: white; border: 5px solid #3868cb; width: 12px; height: 12px; border-radius: 50%; }
+.gi-scale, .gi-key { color: var(--muted-ink); font-size: .8rem; }
+.gi-key { justify-content: flex-start; gap: 1rem; margin-top: .65rem; flex-wrap: wrap; }
+.gi-key span { display: flex; align-items: center; gap: .4rem; }
+.gi-key span::before { content: ""; width: 19px; border-top: 3px solid #3868cb; }
+.gi-key span + span::before { border-top: 2px dashed #985375; }
+.gi-chart { display: block; width: 100%; height: 85px; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.gi-chart polyline { vector-effect: non-scaling-stroke; }
+#gi-result { margin-top: .85rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted-ink); font-size: .9rem; }
+#gi-result strong { color: #315ba9; white-space: nowrap; }
+@media (max-width: 830px) {
+  #glucose { grid-template-columns: minmax(0, 1fr); }
+  .gi-preview { border: 0; border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 470px) {
+  .gi-sheet { padding: 1rem .8rem; }
+  .gi-header label { font-size: .95rem; }
+  .gi-key { font-size: .75rem; gap: .25rem .75rem; }
+  .gi-key span::before { width: 14px; }
+  #gi-result { font-size: .84rem; }
+}
