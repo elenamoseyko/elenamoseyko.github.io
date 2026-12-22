@@ -11,11 +11,12 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Elena Moseyko">
   <meta property="og:title" content="Applied AI Lab | Elena Moseyko">
-  <meta property="og:description" content="Explore glucose forecasts, prior authorization decisions, sales follow-up and clinical research. Try the demos and inspect the code.">
+  <meta property="og:description" content="Investigate a drop in claims payments, test an approval policy and explore glucose forecasts, sales follow-up and clinical research.">
   <meta property="og:url" content="https://elenamoseyko.github.io/">
   <meta property="og:image" content="https://elenamoseyko.github.io/images/leadthread.jpg">
   <meta property="og:image:alt" content="LeadThread AI showing a sales call, outstanding commitments and supporting evidence.">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script defer src="claims-preview.js"></script>
   <script defer src="prior-authorization.js"></script>
   <script defer src="glucose-preview.js"></script>
 </head>
@@ -52,6 +53,64 @@
     </div>
 
     <section class="projects" aria-label="Interactive demos">
+      <article id="claims" aria-labelledby="ci-title">
+        <div class="ci-preview">
+          <div class="ci-sheet">
+            <div class="ci-heading">
+              <span>December vs. Jan–Nov</span>
+              <output id="ci-change" for="ci-pmpm ci-paid ci-members">−45.7%</output>
+            </div>
+            <fieldset class="ci-options" id="ci-options" disabled>
+              <legend>Choose a claims measure</legend>
+              <label><input type="radio" name="ci-metric" id="ci-pmpm" value="pmpm" checked><span>Avg. provider PMPM</span></label>
+              <label><input type="radio" name="ci-metric" id="ci-paid" value="paid"><span>Paid claims</span></label>
+              <label><input type="radio" name="ci-metric" id="ci-members" value="members"><span>Enrollment</span></label>
+            </fieldset>
+            <div class="ci-chart" id="ci-chart" role="img" aria-label="Average provider PMPM in 2018 fell to its lowest level in December.">
+              <span title="Jan · $9.01" style="--bar: 96.87%">Jan</span>
+              <span title="Feb · $8.50" style="--bar: 91.38%">Feb</span>
+              <span title="Mar · $9.02" style="--bar: 96.90%">Mar</span>
+              <span title="Apr · $9.02" style="--bar: 96.96%">Apr</span>
+              <span title="May · $9.08" style="--bar: 97.57%">May</span>
+              <span title="Jun · $9.12" style="--bar: 97.99%">Jun</span>
+              <span title="Jul · $8.72" style="--bar: 93.70%">Jul</span>
+              <span title="Aug · $9.31" style="--bar: 100.00%">Aug</span>
+              <span title="Sep · $7.82" style="--bar: 83.98%">Sep</span>
+              <span title="Oct · $9.28" style="--bar: 99.74%">Oct</span>
+              <span title="Nov · $7.49" style="--bar: 80.45%">Nov</span>
+              <span title="Dec · $4.75" style="--bar: 51.09%">Dec</span>
+            </div>
+            <p id="ci-result" aria-live="polite" aria-atomic="true">
+              <span>Jan–Nov average <strong id="ci-prior">$8.76</strong></span>
+              <span>December <strong id="ci-dec">$4.75</strong></span>
+            </p>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="kicker">Healthcare analytics</p>
+          <h2 id="ci-title">Healthcare Claims Intelligence</h2>
+          <p class="description">Did spending fall in December, or are payments missing? Compare paid claims with enrollment, then trace the numbers back to the original PDF.</p>
+          <div class="actions">
+            <a class="cta" href="https://elenamoseyko.github.io/claims-ai-agent/" target="_blank" rel="noopener" aria-label="Try live demo of Healthcare Claims Intelligence (opens in a new tab)">Try live demo</a>
+            <a class="source" href="https://github.com/elenamoseyko/claims-ai-agent" aria-label="View code for Healthcare Claims Intelligence on GitHub">
+              <svg aria-hidden="true"><use href="#github"/></svg>View code
+            </a>
+          </div>
+          <details>
+            <summary>How it works<span class="plus" aria-hidden="true"></span></summary>
+            <div class="notes">
+              <p>In this synthetic report, the average amount paid per member per month (PMPM) across three providers fell from $8.76 in January–November to $4.75 in December. Enrollment fell only 2.8%. The report includes all 144 expected records, but the last payment date is unknown.</p>
+              <p>Check three discrepancies against the PDF, adjust the thresholds for flagging unusual payments and decide what evidence you need before reporting savings. Export your findings to Excel or JSON.</p>
+              <div class="links">
+                <a href="https://elenamoseyko.github.io/claims-ai-agent/#document">Start with the PDF</a>
+                <a href="https://elenamoseyko.github.io/claims-ai-agent/#anomalies">Investigate December</a>
+                <a href="https://github.com/elenamoseyko/claims-document-ai-pdf-extract">Document AI code</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
       <article id="prior-authorization" aria-labelledby="pa-title">
         <div class="pa-preview">
           <div class="pa-sheet">

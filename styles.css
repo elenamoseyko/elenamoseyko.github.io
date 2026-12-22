@@ -302,23 +302,24 @@ footer .mark span { color: var(--plum); }
   .actions { margin-block: 1.1rem 1.4rem; }
 }
 
-/* A working threshold control opens the full simulator at the same cutoff. */
-#prior-authorization {
+/* The full-width previews stack above the project text on smaller screens. */
+#claims, #prior-authorization, #glucose {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
 }
-#prior-authorization .description { min-height: 0; }
-.pa-preview {
+#claims .description, #prior-authorization .description, #glucose .description { min-height: 0; }
+.ci-preview, .pa-preview, .gi-preview {
   align-self: stretch;
   display: grid;
   align-items: center;
-  background: #eee5db;
   padding: var(--inset);
   border-right: 1px solid var(--line);
 }
-.pa-sheet {
+.pa-preview { background: #eee5db; }
+.gi-preview { background: #e7edf8; }
+.ci-sheet, .pa-sheet, .gi-sheet {
   padding: clamp(1.1rem, 2vw, 1.75rem);
   background: white;
   border-radius: 5px;
@@ -363,11 +364,11 @@ footer .mark span { color: var(--plum); }
 #pa-errors { color: #a6412e; }
 #pa-sample { padding-top: .8rem; border-top: 1px solid var(--line); font-size: .9rem; color: var(--muted-ink); }
 @media (max-width: 830px) {
-  #prior-authorization { grid-template-columns: minmax(0,1fr); }
-  .pa-preview { border: 0; border-bottom: 1px solid var(--line); }
+  #claims, #prior-authorization, #glucose { grid-template-columns: minmax(0,1fr); }
+  .ci-preview, .pa-preview, .gi-preview { border: 0; border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 470px) {
-  .pa-sheet { padding: 1rem .8rem; }
+  .ci-sheet, .pa-sheet, .gi-sheet { padding: 1rem .8rem; }
   .pa-heading label { font-size: .95rem; }
   .pa-metrics { font-size: .78rem; }
   .pa-metrics strong { font-size: 1.45rem; }
@@ -375,28 +376,6 @@ footer .mark span { color: var(--plum); }
 }
 
 /* The three-hour replay uses a fixed scale for all five lunch scenarios. */
-#glucose {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-}
-#glucose .description { min-height: 0; }
-.gi-preview {
-  align-self: stretch;
-  display: grid;
-  align-items: center;
-  background: #e7edf8;
-  padding: var(--inset);
-  border-right: 1px solid var(--line);
-}
-.gi-sheet {
-  padding: clamp(1.1rem, 2vw, 1.75rem);
-  background: white;
-  border-radius: 5px;
-  box-shadow: 0 3px 22px rgba(62,43,55,.11), 0 0 0 1px rgba(62,43,55,.09);
-  font-variant-numeric: tabular-nums;
-}
 .gi-header, .gi-scale, .gi-key { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
 .gi-header label { font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: 600; letter-spacing: -.035em; }
 #gi-value { color: #315ba9; font: 400 clamp(1.6rem, 2.7vw, 2.35rem)/1 Georgia, serif; letter-spacing: -.05em; }
@@ -422,14 +401,89 @@ footer .mark span { color: var(--plum); }
 .gi-chart polyline { vector-effect: non-scaling-stroke; }
 #gi-result { margin-top: .85rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted-ink); font-size: .9rem; }
 #gi-result strong { color: #315ba9; white-space: nowrap; }
-@media (max-width: 830px) {
-  #glucose { grid-template-columns: minmax(0, 1fr); }
-  .gi-preview { border: 0; border-bottom: 1px solid var(--line); }
-}
 @media (max-width: 470px) {
-  .gi-sheet { padding: 1rem .8rem; }
   .gi-header label { font-size: .95rem; }
   .gi-key { font-size: .75rem; gap: .25rem .75rem; }
   .gi-key span::before { width: 14px; }
   #gi-result { font-size: .84rem; }
+}
+
+/* The claims preview compares December with a monthly mean on a zero-based scale. */
+.ci-preview { background: #e3eeeb; grid-template-columns: minmax(0, 1fr); }
+.ci-sheet { container-type: inline-size; }
+.ci-heading, #ci-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .3rem .6rem;
+  flex-wrap: wrap;
+}
+.ci-heading span { font-size: clamp(1rem, 1.35vw, 1.2rem); font-weight: 600; letter-spacing: -.035em; }
+#ci-change { font: 400 clamp(1.6rem, 2.7vw, 2.35rem)/1 Georgia, serif; color: #a04420; letter-spacing: -.05em; }
+.ci-options {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  background: #eef4f2;
+  border: 0;
+  border-radius: 5px;
+  padding: .2rem;
+  margin: 1rem 0 1.2rem;
+}
+.ci-options legend, .ci-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ci-options label { display: flex; cursor: pointer; }
+.ci-options span {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  width: 100%;
+  padding: .45rem .2rem;
+  min-height: 2.25rem;
+  border-radius: 4px;
+  font-size: clamp(.77rem, 3.25cqi, .9rem);
+  font-weight: 600;
+  color: #315852;
+  line-height: 1.25;
+}
+.ci-options input:checked + span { background: #126b60; color: white; }
+.ci-options input:focus-visible + span { outline: 3px solid var(--plum); outline-offset: 2px; }
+.ci-options label:hover input:not(:checked) + span { background: #dcebe6; }
+.ci-chart {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  color: var(--muted-ink);
+  text-align: center;
+  font-size: clamp(.7rem, 3cqi, .82rem);
+  line-height: 1;
+}
+.ci-chart span { display: grid; grid-template-rows: clamp(4.6rem, 21cqi, 6.5rem) 1em; gap: .5rem; }
+.ci-chart span::before {
+  content: "";
+  align-self: end;
+  justify-self: center;
+  height: var(--bar);
+  width: 65%;
+  background: #41887f;
+  border-radius: 3px 3px 0 0;
+}
+.ci-chart span:last-child { color: #a04420; font-weight: bold; }
+.ci-chart span:last-child::before { background: #b45426; }
+#ci-result { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--line); color: var(--muted-ink); font-size: .9rem; }
+#ci-result strong { color: #126b60; margin-left: .18rem; }
+#ci-result #ci-dec { color: #a04420; }
+@container (max-width: 22rem) {
+  .ci-heading span { font-size: .93rem; }
+  .ci-options { grid-template-columns: 1.4fr 1fr 1.15fr; }
+  .ci-chart span:not(:first-child,:nth-child(4),:nth-child(7),:nth-child(10),:last-child) { color: transparent; }
+  .ci-chart span:last-child { justify-items: end; }
+  #ci-result { font-size: .8rem; }
+  #ci-result strong { display: block; margin: .2rem 0 0; font-size: 1rem; }
+  #ci-result span:last-child { text-align: right; }
 }
