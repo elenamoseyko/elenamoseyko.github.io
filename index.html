@@ -11,12 +11,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Elena Moseyko">
   <meta property="og:title" content="Applied AI Lab | Elena Moseyko">
-  <meta property="og:description" content="Investigate a drop in claims payments, test an approval policy and explore glucose forecasts, sales follow-up and clinical research.">
+  <meta property="og:description" content="Investigate claims payments, rank potential overpayments, test approval policies and explore glucose forecasts, sales follow-up and clinical research.">
   <meta property="og:url" content="https://elenamoseyko.github.io/">
   <meta property="og:image" content="https://elenamoseyko.github.io/images/leadthread.jpg">
   <meta property="og:image:alt" content="LeadThread AI showing a sales call, outstanding commitments and supporting evidence.">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script defer src="claims-preview.js"></script>
+  <script defer src="payment-integrity-preview.js"></script>
   <script defer src="prior-authorization.js"></script>
   <script defer src="glucose-preview.js"></script>
 </head>
@@ -105,6 +106,54 @@
                 <a href="https://elenamoseyko.github.io/claims-ai-agent/#document">Start with the PDF</a>
                 <a href="https://elenamoseyko.github.io/claims-ai-agent/#anomalies">Investigate December</a>
                 <a href="https://github.com/elenamoseyko/claims-document-ai-pdf-extract">Document AI code</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article id="payment-integrity" aria-labelledby="pi-title">
+        <div class="pi-preview">
+          <div class="pi-sheet">
+            <div class="pi-heading">
+              <label for="pi-capacity">Reviews per week</label>
+              <select id="pi-capacity" disabled>
+                <option>5</option><option>10</option><option>15</option><option>20</option>
+                <option selected>25</option><option>30</option><option>40</option><option>50</option>
+                <option>60</option><option>75</option><option>100</option>
+              </select>
+            </div>
+            <fieldset class="pi-options" id="pi-options" disabled>
+              <legend>Compare investigation results</legend>
+              <label><input type="radio" name="pi-metric" value="hits" checked><span>Issues found</span></label>
+              <label><input type="radio" name="pi-metric" value="captured_cents"><span>Excess identified</span></label>
+            </fieldset>
+            <div id="pi-results" aria-live="polite" aria-atomic="true">
+              <div class="pi-line"><span>XGBoost</span><i aria-hidden="true" style="--bar:45.804%"></i><strong>835</strong></div>
+              <div class="pi-line"><span>Rules</span><i aria-hidden="true" style="--bar:28.8535%"></i><strong>526</strong></div>
+              <div class="pi-line"><span>Isolation Forest</span><i aria-hidden="true" style="--bar:14.646%"></i><strong>267</strong></div>
+              <p id="pi-total">1,300 reviews per method · 1,823 simulated issues</p>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <p class="kicker">Insurance fraud detection</p>
+          <h2 id="pi-title">Healthcare Fraud &amp; Payment Integrity AI</h2>
+          <p class="description">Does finding more billing issues uncover more dollars? Set a weekly review limit and compare three ways to prioritize Medicare claims.</p>
+          <div class="actions">
+            <a class="cta" id="pi-launch" href="https://elenamoseyko.github.io/healthcare-payment-integrity/" target="_blank" rel="noopener" aria-label="Try live demo of Healthcare Fraud and Payment Integrity AI (opens in a new tab)">Try live demo</a>
+            <a class="source" href="https://github.com/elenamoseyko/healthcare-payment-integrity" aria-label="View code for Healthcare Fraud and Payment Integrity AI on GitHub">
+              <svg aria-hidden="true"><use href="#github"/></svg>View code
+            </a>
+          </div>
+          <details>
+            <summary>How it works<span class="plus" aria-hidden="true"></span></summary>
+            <div class="notes">
+              <p>At 25 reviews per week, XGBoost found 309 more simulated issues than rules. Yet rules identified slightly more excess dollars. One payment with $226,121 in simulated excess ranked 19th under rules and 84th under XGBoost.</p>
+              <p>Inspect the evidence, choose which claims to investigate and reveal the simulated outcomes. All 86,820 claims in the test year come from a simulation using CMS synthetic Medicare data. The dollar amounts represent simulated overpayments. No money was recovered.</p>
+              <div class="links">
+                <a href="https://github.com/elenamoseyko/healthcare-payment-integrity/blob/main/docs/methods.md">Data and methods</a>
+                <a href="https://github.com/elenamoseyko/healthcare-payment-integrity#separate-provider-benchmark">Provider benchmark</a>
               </div>
             </div>
           </details>
