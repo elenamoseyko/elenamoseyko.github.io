@@ -13,4 +13,4 @@ Two interactive prototypes explore how a reviewer can verify the evidence behind
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` at the root of this repository. Visit [localhost](http://127.0.0.1:8000/). The project links open the published demos in separate tabs.
 
-GitHub Pages serves the static files from the root of the main branch. Each demo lives in its own repository and deploys independently. The portfolio uses local copies of the project screenshots, so refreshing a preview only requires replacing its corresponding JPEG in `images/`.
+GitHub Pages serves the static files from the root of the main branch. Each demo lives in its own repository and deploys independently. The previews in `index.html` show condensed examples of the demo results. Update the examples there if the underlying scenarios or sources change.

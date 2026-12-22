@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Applied AI Lab | Elena Moseyko</title>
-  <meta name="description" content="Try two interactive prototypes by Elena Moseyko. Review sales commitments with LeadThread AI or trace a clinical research answer to its source with Clinical Knowledge Assistant.">
+  <meta name="description" content="Explore applied AI solutions across enterprise automation, healthcare, and decision intelligence. Try Elena Moseyko’s interactive demos in your browser.">
   <meta name="theme-color" content="#F8F4F0">
   <link rel="canonical" href="https://elenamoseyko.github.io/">
   <link rel="icon" type="image/svg+xml" href="images/em.svg">
@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://elenamoseyko.github.io/">
   <meta property="og:image" content="https://elenamoseyko.github.io/images/leadthread.jpg">
   <meta property="og:image:alt" content="LeadThread AI showing a sales call, outstanding commitments and supporting evidence.">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@
       <div>
         <p class="kicker">Interactive portfolio</p>
         <h1>Applied <em>AI Lab</em></h1>
-        <p class="intro-copy">Try my prototypes for sales automation and clinical research. Both run in your browser without an account.</p>
+        <p class="intro-copy">Explore applied AI solutions across enterprise automation, healthcare, and decision intelligence.</p>
       </div>
       <img class="ribbon" src="images/ribbon.svg" width="560" height="246" alt="">
     </div>
@@ -52,7 +52,24 @@
     <section class="projects" aria-label="Interactive demos">
       <article id="leadthread" aria-labelledby="lead-title">
         <a class="preview" href="https://elenamoseyko.github.io/Leadthread-AI/" target="_blank" rel="noopener" tabindex="-1">
-          <img src="images/leadthread.jpg" width="1380" height="981" alt="Open the LeadThread AI commitment review demo in a new tab">
+          <span class="result commitments" role="img" aria-label="Open LeadThread AI in a new tab. The security pack is overdue and the pricing details are complete.">
+            <span class="result-top">
+              <svg viewBox="0 0 38 38" aria-hidden="true">
+                <rect width="38" height="38" rx="11" fill="#5943d4"/>
+                <path d="M10 10v11a7 7 0 0 0 7 7h10M18 10v8a2 2 0 0 0 2 2h8M25 10h3v3" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <strong>Call commitments</strong>
+              <span class="account">Aether Dynamics</span>
+            </span>
+            <span class="commitment">
+              <span>Security <span class="qualifier">documentation </span>pack</span>
+              <span class="status overdue">Overdue</span>
+            </span>
+            <span class="commitment">
+              <span><span class="qualifier">Enterprise </span>pricing details</span>
+              <span class="status complete">Completed</span>
+            </span>
+          </span>
         </a>
         <div class="project-info">
           <p class="kicker">Sales operations</p>
@@ -80,7 +97,24 @@
 
       <article id="clinical" aria-labelledby="clinical-title">
         <a class="preview" href="https://elenamoseyko.github.io/clinical-knowledge-assistant/" target="_blank" rel="noopener" tabindex="-1">
-          <img src="images/clinical.jpg" width="1330" height="930" alt="Open the Clinical Knowledge Assistant search demo in a new tab">
+          <span class="result evidence" role="img" aria-label="Open Clinical Knowledge Assistant in a new tab. The HER2 testing comparison cites MedlinePlus.">
+            <span class="result-top">
+              <svg viewBox="0 0 38 38" aria-hidden="true">
+                <rect width="38" height="38" rx="11" fill="#124c49"/>
+                <g fill="none" stroke="#ddf9dc" stroke-width="1.9" stroke-linecap="round">
+                  <path d="M19 8v22M8 19h22M11 11l16 16M27 11 11 27"/>
+                  <circle cx="19" cy="19" r="6"/>
+                </g>
+              </svg>
+              Evidence note <span aria-hidden="true">/</span> Testing
+            </span>
+            <span class="question">How do IHC and FISH differ?</span>
+            <span class="finding"><strong>IHC</strong> measures HER2 protein on tumor cells. <span><strong>FISH</strong> checks for extra copies of the HER2 gene.</span></span>
+            <span class="citation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <strong>MedlinePlus</strong><span class="publication">HER2 tumor marker test</span>
+            </span>
+          </span>
         </a>
         <div class="project-info">
           <p class="kicker">Clinical research</p>
