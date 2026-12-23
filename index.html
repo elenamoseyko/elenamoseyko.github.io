@@ -90,7 +90,7 @@
         <div class="project-info">
           <p class="kicker">Healthcare analytics</p>
           <h2 id="ci-title">Healthcare Claims Intelligence</h2>
-          <p class="description">Did spending fall in December, or are payments missing? Compare paid claims with enrollment, then trace the numbers back to the original PDF.</p>
+          <p class="description">Did spending fall in December, or did payments arrive late? Check the source PDF and see how a delay would affect next quarter’s cash needs.</p>
           <div class="actions">
             <a class="cta" href="https://elenamoseyko.github.io/claims-ai-agent/" target="_blank" rel="noopener" aria-label="Try live demo of Healthcare Claims Intelligence (opens in a new tab)">Try live demo</a>
             <a class="source" href="https://github.com/elenamoseyko/claims-ai-agent" aria-label="View code for Healthcare Claims Intelligence on GitHub">
@@ -101,10 +101,12 @@
             <summary>How it works<span class="plus" aria-hidden="true"></span></summary>
             <div class="notes">
               <p>In this synthetic report, the average amount paid per member per month (PMPM) across three providers fell from $8.76 in January–November to $4.75 in December. Enrollment fell only 2.8%. The report includes all 144 expected records, but the last payment date is unknown.</p>
-              <p>Check three discrepancies against the PDF, adjust the thresholds for flagging unusual payments and decide what evidence you need before reporting savings. Export your findings to Excel or JSON.</p>
+              <p>Compare three PDF layouts and two scanned versions. Check what OCR missed, then model payment delays and export the cash forecast. A separate five-year simulation tests the forecast methods.</p>
               <div class="links">
                 <a href="https://elenamoseyko.github.io/claims-ai-agent/#document">Start with the PDF</a>
+                <a href="https://elenamoseyko.github.io/claims-ai-agent/#quality">Compare OCR results</a>
                 <a href="https://elenamoseyko.github.io/claims-ai-agent/#anomalies">Investigate December</a>
+                <a href="https://elenamoseyko.github.io/claims-ai-agent/#forecast">Simulate delays</a>
                 <a href="https://github.com/elenamoseyko/claims-document-ai-pdf-extract">Document AI code</a>
               </div>
             </div>
@@ -191,8 +193,9 @@
             <summary>How it works<span class="plus" aria-hidden="true"></span></summary>
             <div class="notes">
               <p>A random forest scored 557 fictional veterinary requests. Raising the threshold from 89% to 90% sends 12 more cases to a reviewer and reduces false approvals from six to four. The model never denies a request.</p>
-              <p>Open the simulator to inspect the cases that change, adjust monthly volume, labor and error costs, and export the comparison. The original study used a separate dataset and recommended keeping human review.</p>
+              <p>At 89%, overall precision is 94.2%. Only seven of ten proposed lab approvals matched the reviewer. Explore service-level uncertainty, monthly changes and the decision to keep human review.</p>
               <div class="links">
+                <a href="https://elenamoseyko.github.io/Auto-Approval-Prior-Authorization-ML/?threshold=89#monitoring">Review deployment readiness</a>
                 <a href="https://github.com/elenamoseyko/Auto-Approval-Prior-Authorization-ML/blob/main/healthy_pets_prior_auth_model.ipynb">View notebook</a>
                 <a href="https://github.com/elenamoseyko/Auto-Approval-Prior-Authorization-ML/blob/main/MODEL_GOVERNANCE.md">Model governance</a>
               </div>
@@ -325,11 +328,11 @@
           <details>
             <summary>How it works<span class="plus" aria-hidden="true"></span></summary>
             <div class="notes">
-              <p>The browser ranks 13 short evidence notes from six public sources. It checks the scope of each question before showing a matching note and a link to the original publication.</p>
-              <p>Try a question outside the collection to see when the assistant declines to answer. This educational prototype is for general research only. Leave out personal health information.</p>
+              <p>The browser ranks 19 short evidence notes from ten public sources. It checks the scope of each question before showing a matching note and a link to the original publication.</p>
+              <p>Ask for the original HER2 study, then add “in mice” to see why the assistant declines. Explore a separate 24-question check of citations and refusals. For general education only. Leave out personal health information.</p>
               <div class="links">
                 <a href="https://github.com/elenamoseyko/clinical-knowledge-assistant#how-retrieval-works">Explore retrieval</a>
-                <a href="https://github.com/elenamoseyko/clinical-knowledge-assistant#evaluation">View evaluation</a>
+                <a href="https://elenamoseyko.github.io/clinical-knowledge-assistant/#evaluation">Inspect evaluation</a>
               </div>
             </div>
           </details>
